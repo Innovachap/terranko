@@ -51,7 +51,12 @@ var T={
   how_pic:["Son 6 rondas: 3 siluetas de países y 3 fotos de ciudades.","Elige entre 4 respuestas. Sin ayuda ganas 3 puntos.","¿Difícil? Pide más pista: la foto se aclara o te digo el continente, y luego quito 2 respuestas. Cada pista cuesta 1 punto."],
   how_rank:["Arriba aparece un país y el tema del día.","Arrástralo al puesto donde crees que va: el 1 es el que más tiene y el 10 el que menos.","No sabes qué países vienen. Si te complicas, usa tus 2 comodines."],
   how_guess:["Lee la pista y escribe un país.","Si fallas, te digo a cuántos km está y hacia dónde, y se abre otra pista.","Mientras menos pistas uses, más puntos ganas."],
-  how_duel:["Aparecen dos países y una pregunta.","Toca el que tiene más. Rápido: son 45 segundos.","Error: −5 s. Cinco aciertos seguidos: +3 s."]},
+  how_duel:["Aparecen dos países y una pregunta.","Toca el que tiene más. Rápido: son 45 segundos.","Error: −5 s. Cinco aciertos seguidos: +3 s."],
+  g_pil:"Duelo de pilotos",g_pil_d:"¿Quién tiene más victorias, poles o títulos?",pilIntro:"Duelos con estadísticas de carrera de pilotos de Fórmula 1. Son 5 rondas y 30 segundos: toca al piloto que tiene más.",pilRules:"Error: −5 s. Tres aciertos seguidos: +3 s (una vez por partida).",
+  pilCut:"Datos al cierre de 2026",pilSrc:"Cifras del Campeonato Mundial verificadas una por una en dos fuentes: Wikipedia y statsf1.com.",pilQ:function(c){return "¿Quién tiene más "+c+"?"},
+  pilSt:{titulos:"títulos mundiales",victorias:"victorias",poles:"poles",podios:"podios",largadas:"largadas",vueltas_rapidas:"vueltas rápidas"},
+  pilLeft:"te quedaban",pilNone:"Este modo no está disponible ahora. Vuelve a intentarlo más tarde.",pilPhoto:"Foto",pilCrop:"recortada",
+  how_pil:["Aparecen dos pilotos y una estadística de carrera: victorias, poles, podios, títulos, largadas o vueltas rápidas.","Toca al que tiene más. Son 5 rondas y 30 segundos en total.","Error: −5 s. Tres aciertos seguidos: +3 s, una vez por partida."]},
  en:{lang:"ES",daily:"Daily challenge",free:"Practice",today:"Today's 4 games",play:"Play",
   streak:"Streak",days:"Days played",best:"Best duel",shareDay:"Share my day",challenge:"Can you beat me?",
   copy:"Copied: paste it anywhere",copyFail:"Copy this text:",back:"← Home",next:"Next game",again:"Practice again",
@@ -98,7 +103,12 @@ var T={
   how_pic:["6 rounds: 3 country silhouettes and 3 city photos.","Pick one of 4 answers. With no help you get 3 points.","Stuck? Ask for help: the photo gets sharper or I tell you the continent, then I remove 2 answers. Each help costs 1 point."],
   how_rank:["A country and today's topic appear at the top.","Drag it to the spot where you think it goes: 1 has the most, 10 the least.","You don't know which countries come next. If it gets hard, use your 2 jokers."],
   how_guess:["Read the clue and type a country.","If you miss, I'll tell you how many km away it is and which way, and a new clue opens.","The fewer clues you use, the more points you get."],
-  how_duel:["Two countries and a question appear.","Tap the one that has more. Be quick: 45 seconds.","Wrong: −5 s. Five right in a row: +3 s."]}
+  how_duel:["Two countries and a question appear.","Tap the one that has more. Be quick: 45 seconds.","Wrong: −5 s. Five right in a row: +3 s."],
+  g_pil:"Driver Duel",g_pil_d:"Who has more wins, poles or titles?",pilIntro:"Duels with career stats of Formula 1 drivers. 5 rounds and 30 seconds: tap the driver who has more.",pilRules:"Wrong: −5 s. Three right in a row: +3 s (once per game).",
+  pilCut:"Data as of the end of 2026",pilSrc:"World Championship figures checked one by one against two sources: Wikipedia and statsf1.com.",pilQ:function(c){return "Who has more "+c+"?"},
+  pilSt:{titulos:"world titles",victorias:"race wins",poles:"pole positions",podios:"podiums",largadas:"race starts",vueltas_rapidas:"fastest laps"},
+  pilLeft:"time left",pilNone:"This mode isn't available right now. Please try again later.",pilPhoto:"Photo",pilCrop:"cropped",
+  how_pil:["Two drivers and a career stat appear: wins, poles, podiums, titles, starts or fastest laps.","Tap the one who has more. 5 rounds, 30 seconds in total.","Wrong: −5 s. Three right in a row: +3 s, once per game."]}
 };
 
 /* ---------- utilidades ---------- */
@@ -166,8 +176,8 @@ function noteDuel(n){var st=stats();if(n>st.bestDuel){st.bestDuel=n;store("rk3_s
 /* ---------- navegación ---------- */
 var screen="home", cleanup=null;
 function go(s,opts){if(cleanup){cleanup();cleanup=null}if(s!==screen)HOW={};screen=s;window.scrollTo(0,0);if(!(opts&&opts.free))clkStart(s);else{clkFlush(false);CLK=null}
-  if(s==="home")home();else if(s==="rank")rankStart(opts);else if(s==="guess")guessStart(opts);else if(s==="duel")duelStart(opts);else if(s==="pic")picStart(opts);else if(s==="lb")lbStart(opts);else if(s==="lg")lgStart(opts);else if(s==="ruta")rutaStart(opts)}
-function rerender(){if(screen==="home")home();else if(screen==="rank")rankRender();else if(screen==="guess")guessRender();else if(screen==="duel")duelRender();else if(screen==="pic")picRender();else if(screen==="lb")lbRender();else if(screen==="lg")lgRender();else if(screen==="ruta")rutaRender()}
+  if(s==="home")home();else if(s==="rank")rankStart(opts);else if(s==="guess")guessStart(opts);else if(s==="duel")duelStart(opts);else if(s==="pic")picStart(opts);else if(s==="lb")lbStart(opts);else if(s==="lg")lgStart(opts);else if(s==="ruta")rutaStart(opts);else if(s==="pil")pilStart(opts)}
+function rerender(){if(screen==="home")home();else if(screen==="rank")rankRender();else if(screen==="guess")guessRender();else if(screen==="duel")duelRender();else if(screen==="pic")picRender();else if(screen==="lb")lbRender();else if(screen==="lg")lgRender();else if(screen==="ruta")rutaRender();else if(screen==="pil")pilRender()}
 function nextAfter(g){var order=["rank","guess","duel","pic"];for(var i=order.indexOf(g)+1;i<order.length;i++)if(!(day[order[i]]&&day[order[i]].done))return order[i];
   for(i=0;i<order.length;i++)if(!(day[order[i]]&&day[order[i]].done))return order[i];return "home"}
 function endButtons(g,daily){if(!daily)return '<button class="btn" data-act="again">'+t("again")+'</button><button class="btn alt" data-go="home">'+t("back")+"</button>";
@@ -184,9 +194,9 @@ function bindEnd(root,g){root.querySelectorAll("[data-go]").forEach(function(b){
 
 /* ---------- cabecera y guía de cada juego ---------- */
 var HOW={};
-var ICON={rank:"🏆",guess:"🔎",duel:"⚡",pic:"📸",ruta:"🧭"};
+var ICON={rank:"🏆",guess:"🔎",duel:"⚡",pic:"📸",ruta:"🧭",pil:"🆚"};
 function gameHead(g,free,kick){if(HOW[g]===undefined){HOW[g]=!store("rk3_how_"+g)&&!store("tk_how_"+g);if(HOW[g])store("tk_how_"+g,1)}
-  var h='<div class="topbar"><button class="back" data-go="home">'+t("back")+'</button><span class="kicker">'+(!free&&g!=="duel"&&!(day[g]&&day[g].done)?'<span id="clk" class="clk">⏱ '+fmtT(clkMs(g))+"</span> · ":"")+(kick?esc(kick):free?t("free"):t("daily")+" #"+dayNum(dayStr))+"</span></div>";
+  var h='<div class="topbar"><button class="back" data-go="home">'+t("back")+'</button><span class="kicker">'+(!free&&g!=="duel"&&g!=="pil"&&!(day[g]&&day[g].done)?'<span id="clk" class="clk">⏱ '+fmtT(clkMs(g))+"</span> · ":"")+(kick?esc(kick):free?t("free"):t("daily")+" #"+dayNum(dayStr))+"</span></div>";
   h+='<div class="gtitle"><span class="ico" aria-hidden="true">'+ICON[g]+'</span><div><h2>'+t("g_"+g)+"</h2><p>"+t("g_"+g+"_d")+'</p></div><button class="help-btn" data-help="'+g+'" aria-label="'+t("how")+'" aria-expanded="'+!!HOW[g]+'">?</button></div>';
   if(HOW[g])h+='<div class="howto"><h3>'+t("how")+"</h3><ol>"+t("how_"+g).map(function(x,i){return "<li><b>"+(i+1)+"</b><span>"+esc(x)+"</span></li>"}).join("")+'</ol><button class="btn" data-howok="'+g+'">'+t("letsPlay")+"</button></div>";
   return h}
@@ -206,7 +216,8 @@ function home(){var st=stats(),sk=streakNow(),all=["rank","guess","duel","pic"].
   games.forEach(function(g){var done=day[g[0]]&&day[g[0]].done;
     h+='<button class="game g-'+g[0]+(done?" done":"")+'" data-g="'+g[0]+'"><span class="ico" aria-hidden="true">'+g[1]+'</span><span class="txt"><b>'+t("g_"+g[0])+"</b><small>"+t("g_"+g[0]+"_d")+'</small></span><span class="st">'+stLabel(g[0])+"</span></button>"});
   var rd=rutaDays();if(rd.length){var rl=rd[rd.length-1],rs=store("tk_ruta_"+rl.d);h+='<button class="game g-ruta'+(rs&&rs.done?" done":"")+'" data-ruta="'+rl.d+'"><span class="ico" aria-hidden="true">🧭</span><span class="txt"><b>'+t("g_ruta")+" · "+t("rDay")+" "+rl.d+"</b><small>"+t("g_ruta_d")+'</small></span><span class="st">'+(rs&&rs.done?(rs.won?6-rs.n:0)+"/5":t("play"))+"</span></button>"}
-  h+='<div class="practice">'+games.map(function(g){return '<button data-p="'+g[0]+'">'+g[1]+" "+t("free")+"</button>"}).join("")+"</div>";
+  if(pilOk()){var ps=pilDay();h+='<button class="game g-pil'+(ps?" done":"")+'" data-pil="1"><span class="ico" aria-hidden="true">'+ICON.pil+'</span><span class="txt"><b>'+t("g_pil")+"</b><small>"+t("g_pil_d")+'</small></span><span class="st">'+(ps?ps.score+"/"+PIL_N:t("play"))+"</span></button>"}
+  h+='<div class="practice">'+games.map(function(g){return '<button data-p="'+g[0]+'">'+g[1]+" "+t("free")+"</button>"}).join("")+(pilOk()?'<button data-p="pil">'+ICON.pil+" "+t("free")+"</button>":"")+"</div>";
   h+='<div class="duo"><button class="btn alt" data-go-lb="rank">'+t("lbHome")+'</button><button class="btn alt" data-go-lg="">'+t("lgHome")+"</button></div>";
   if(!standalone()&&!store("tk_inst"))h+='<button class="btn alt inst" data-inst="1">'+t("inst")+"</button>";
   if(all)h+='<div class="result"><b>'+t("doneDay")+"</b>"+waBtn()+'<button class="btn alt" data-act="share">'+t("shareDay")+'</button><div class="fb"></div></div>';
@@ -214,6 +225,7 @@ function home(){var st=stats(),sk=streakNow(),all=["rank","guess","duel","pic"].
   $("view").querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){go(b.dataset.g)}});
   $("view").querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){go(b.dataset.p,{free:true})}});
   $("view").querySelectorAll("[data-ruta]").forEach(function(b){b.onclick=function(){go("ruta",{d:+b.dataset.ruta})}});
+  $("view").querySelectorAll("[data-pil]").forEach(function(b){b.onclick=function(){go("pil")}});
   var ib=$("view").querySelector("[data-inst]");if(ib)ib.onclick=instTap;
   bindEnd($("view"),"home");tick()}
 var timerC;function tick(){clearTimeout(timerC);var c=$("countdown");if(!c)return;var n=new Date(),m=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)-n.getTime();
@@ -272,6 +284,7 @@ function shareText(){var L=["Terranko #"+dayNum(dayStr)];
   if(day.guess&&day.guess.done)L.push("🔎 "+(day.guess.won?day.guess.pts:0)+"/6 "+day.guess.grid+tShare("guess"));
   if(day.duel&&day.duel.done)L.push("⚡ "+day.duel.score+" "+t("dPts")+(day.duel.combo>=5?" · 🔥x"+day.duel.combo:""));
   if(day.pic&&day.pic.done)L.push("📸 "+day.pic.score+"/18 "+day.pic.grid+tShare("pic"));
+  var ps=pilDay();if(ps)L.push(ICON.pil+" "+t("g_pil")+" "+ps.score+"/"+PIL_N+" "+ps.grid);
   var st=stats();if(st.streak>1)L.push("🔥 "+t("streak")+" "+st.streak);
   L.push(t("challenge")+" "+link());return L.join("\n")}
 function doShare(box){var txt=shareText();
@@ -483,7 +496,7 @@ function picRender(){var h=gameHead("pic",P.free);
     h+='<div class="pimg" role="img" aria-label="'+t("pQsil")+'"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+SIL[rd.ans]+'"/></svg>'+(P.lvl>=1||ans?'<span class="pchip">'+t("pCont")+": "+CONT[lang][tp.k]+"</span>":"")+"</div><div class=\"pcred\">Natural Earth</div>"}
   else{var c=cityBy(rd.ans),bl=ans?0:BLUR[P.lvl];
     h+='<div class="pimg"><img src="'+c.f+'" alt="'+t("pQcity")+'" style="filter:blur('+bl+'px)"></div>';
-    h+='<div class="pcred">'+t("pPhoto")+": "+esc(c.autor||"Wikimedia Commons")+" · "+esc(c.lic)+(ans?' · <a href="'+c.src+'" target="_blank" rel="noopener">'+t("pSrc")+"</a>":"")+"</div>"}
+    h+='<div class="pcred">'+t("pPhoto")+": "+esc(c.autor||"Wikimedia Commons")+" · "+licA(c.lic,licUrl(c.lic))+" · "+t("pilCrop")+(ans?' · <a href="'+esc(c.src)+'" target="_blank" rel="noopener">'+t("pSrc")+"</a>":"")+"</div>"}
   var wrong=rd.opts.filter(function(v){return v!==rd.ans}).slice(0,2);
   h+='<div class="popts">'+rd.opts.map(function(v){var cls="popt";
     if(ans){if(v===rd.ans)cls+=" ok";else if(v===P.picked)cls+=" bad"}else if(P.lvl>=2&&wrong.indexOf(v)>=0)cls+=" gone";
@@ -501,6 +514,84 @@ function picRender(){var h=gameHead("pic",P.free);
   if($("pnext"))$("pnext").onclick=function(){P.i++;P.lvl=0;P.picked=null;
     if(P.i>=PROUNDS&&!P.free){day.pic={done:true,score:P.res.reduce(function(a,b){return a+b},0),grid:pCells(P.res).join("")};saveDay();markPlayed()}
     window.scrollTo(0,0);picRender()}}
+
+/* ================= DUELO DE PILOTOS (modo aparte) =================
+   Datos: pilotos.js, armado por datos/pilotos.py (cada cifra en 2 fuentes; null = no verificada, no se pregunta).
+   Los duelos salen de la tabla con la semilla del día, nunca de un modelo de IA (dictamen, condición C11).
+   Puntaje solo en localStorage (tk_pil_AAAA-MM-DD): las reglas de Firestore no tienen este juego y no se tocan.
+   Sin la marca de la categoría en nombre, botón ni texto para compartir (C1); aviso legal al pie del modo (C3). */
+var PL=null,PIL_N=5,PIL_SECS=30,PIL_ST=["titulos","victorias","poles","podios","largadas","vueltas_rapidas"],PILS=null;
+var AVISO_PIL=["This website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.",
+  "Este modo es no oficial y no está asociado de ninguna forma con las compañías de Formula 1. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX y las marcas relacionadas son marcas de Formula One Licensing B.V. Los nombres de equipos son marcas de sus titulares y se usan solo para identificarlos."];
+/* valida la tabla una vez: solo campos y tipos conocidos; las URL solo de Commons y Creative Commons */
+function pilots(){if(PILS)return PILS;var l=window.PILOTOS&&Array.isArray(window.PILOTOS.lista)?window.PILOTOS.lista:[];
+  PILS=l.filter(function(p){return p&&typeof p.id==="string"&&/^[a-z]{2,20}$/.test(p.id)&&typeof p.n==="string"&&p.n.length<=40&&cOk(p.c)}).map(function(p){
+    var o={id:p.id,n:p.n,c:p.c,foto:null};PIL_ST.forEach(function(k){o[k]=Number.isInteger(p[k])&&p[k]>=0&&p[k]<=2000?p[k]:null});
+    var f=p.foto;if(f&&typeof f.f==="string"&&f.f==="img/pilotos/"+p.id+".jpg")o.foto={f:f.f,autor:String(f.autor||"Wikimedia Commons").slice(0,80),lic:String(f.lic||"").slice(0,30),
+      licUrl:typeof f.licUrl==="string"&&/^https:\/\/creativecommons\.org\/[a-z0-9.\/-]+$/.test(f.licUrl)?f.licUrl:"",
+      src:typeof f.src==="string"&&/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s"'<>]+$/.test(f.src)?f.src:"",rec:f.rec===true};
+    return o});return PILS}
+function pilOk(){return pilots().length>=12}
+function pilDay(){var s=store("tk_pil_"+dayStr);return s&&s.done===true&&Number.isInteger(s.score)&&s.score>=0&&s.score<=PIL_N?{done:true,score:s.score,grid:emo(s.grid,["🟩","🟥","⬜"],PIL_N),left:num(s.left,PIL_SECS+3)||0}:null}
+/* 5 rondas: estadística al azar, dos pilotos distintos que no se repiten en el día, con la cifra verificada y distinta */
+function pilRounds(r){var l=pilots(),used={},out=[];
+  for(var k=0;k<2000&&out.length<PIL_N;k++){var st=PIL_ST[Math.floor(r()*PIL_ST.length)],a=l[Math.floor(r()*l.length)],b=l[Math.floor(r()*l.length)];
+    if(a===b||used[a.id]||used[b.id]||a[st]==null||b[st]==null||a[st]===b[st])continue;used[a.id]=used[b.id]=1;out.push({k:st,a:a,b:b})}
+  return out}
+function pilStart(o){if(!pilOk()){PL=null;$("view").innerHTML=gameHead("pil",true)+'<p class="hint">'+t("pilNone")+"</p>";bindEnd($("view"),"pil");bindHead("pil");return}
+  var free=!!(o&&o.free),old=!free&&pilDay();
+  PL={free:free,rounds:pilRounds(mulberry(hash(free?"pl:"+Math.random():"pil:"+dayStr))),i:0,res:[],left:PIL_SECS*1000,combo:0,bonus:0,running:false,over:false,lock:false,last:0,iv:null,old:old||null};
+  if(old)PL.over=true;
+  else if(PL.rounds.length<PIL_N){PL=null;$("view").innerHTML=gameHead("pil",true)+'<p class="hint">'+t("pilNone")+"</p>";bindEnd($("view"),"pil");bindHead("pil");return}
+  else PL.rounds.forEach(function(rd){[rd.a,rd.b].forEach(function(p){if(p.foto){var x=new Image();x.src=p.foto.f}})});
+  cleanup=function(){if(PL.iv)clearInterval(PL.iv);PL.running=false};
+  pilRender()}
+function pilInit(n){var w=n.split(/\s+/);return(w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toUpperCase()}
+function licUrl(l){var m=/^CC (BY(?:-SA)?) ([0-9.]+)(?: ([a-z]{2}))?$/.exec(l||"");if(m)return "https://creativecommons.org/licenses/"+m[1].toLowerCase()+"/"+m[2]+"/"+(m[3]?m[3]+"/":"");return l==="CC0"?"https://creativecommons.org/publicdomain/zero/1.0/":""}
+function licA(l,u){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener license">'+esc(l)+"</a>":esc(l)}
+function pilCred(p){var f=p.foto;if(!f)return '<div class="pcred"></div>';
+  return '<div class="pcred">'+t("pilPhoto")+": "+esc(f.autor)+" · "+licA(f.lic,f.licUrl)+(f.src?' · <a href="'+esc(f.src)+'" target="_blank" rel="noopener">Wikimedia Commons</a>':" · Wikimedia Commons")+(f.rec?" · "+t("pilCrop"):"")+"</div>"}
+function pilFace(p){return p.foto?'<img class="pph" src="'+esc(p.foto.f)+'" alt="" width="240" height="240">':'<span class="pph pav" aria-hidden="true"><span class="fl">'+flagTxt(p.c)+"</span><b>"+esc(pilInit(p.n))+"</b></span>"}
+function pilGrid(){return PL.res.map(function(x){return x?"🟩":"🟥"}).join("")+new Array(PIL_N-PL.res.length+1).join("⬜")}
+function pilFoot(){return '<div class="pilfoot"><p><b>'+t("pilCut")+"</b> · "+t("pilSrc")+"</p>"+AVISO_PIL.map(function(x,i){return '<p lang="'+(i?"es":"en")+'">'+esc(x)+"</p>"}).join("")+"</div>"}
+function pilRender(){if(!PL){pilStart({free:true});return}if(PL.running)HOW.pil=false;var h=gameHead("pil",PL.free);
+  if(PL.over){var sc=PL.old?PL.old.score:PL.res.filter(Boolean).length,grid=PL.old?PL.old.grid:pilGrid(),left=PL.old?PL.old.left:Math.max(0,Math.round(PL.left/1000));
+    h+='<div class="result"><div class="kicker">'+t("yourScore")+'</div><div class="score">'+sc+"<small>/"+PIL_N+'</small></div><div class="grid" aria-hidden="true">'+grid+"</div>"+
+      '<p class="hint" style="text-align:center">⏱ '+t("pilLeft")+": <b>"+left+" s</b></p>"+
+      (PL.free?'<button class="btn" data-act="again">'+t("again")+'</button><button class="btn alt" data-go="home">'+t("back")+"</button>":
+        waBtn()+'<button class="btn alt" data-act="share">'+t("shareDay")+'</button><button class="btn alt" data-go="home">'+t("back")+'</button><div class="fb"></div>')+"</div>";
+    if(!PL.old)h+=pilReview();
+    $("view").innerHTML=h+pilFoot();bindEnd($("view"),"pil");bindHead("pil");return}
+  if(!PL.running){h+='<p class="hint" style="margin:0 2px 4px">'+t("pilIntro")+"</p>"+'<p class="hint" style="margin:0 2px 10px">'+t("pilRules")+'</p><button class="btn" id="pgo" style="min-height:64px;font-size:20px">'+ICON.pil+" "+t("dStart")+"</button>";
+    $("view").innerHTML=h+pilFoot();bindEnd($("view"),"pil");bindHead("pil");
+    $("pgo").onclick=function(){PL.running=true;PL.last=performance.now();PL.iv=setInterval(pilTick,100);pilRender()};return}
+  var rd=PL.rounds[PL.i];
+  h+='<div class="duel-top"><span>'+PL.res.filter(Boolean).length+" ✓ · "+t("pRound")+" "+(PL.i+1)+"/"+PIL_N+'</span><span id="psec">'+Math.ceil(PL.left/1000)+' s</span></div><div class="timer'+(PL.left<10000?" low":"")+'" id="ptimer"><i id="pbar" style="width:'+(100*Math.min(1,PL.left/(PIL_SECS*1000)))+'%"></i></div>';
+  h+='<div class="combo">'+(PL.combo>=2?"🔥 "+t("dCombo")+" x"+PL.combo:"")+'</div><div class="q">'+esc(t("pilQ")(t("pilSt")[rd.k]))+'</div><div class="vs pvs">'+[rd.a,rd.b].map(function(p,i){
+    return '<button class="opt" data-k="'+i+'">'+pilFace(p)+'<span class="on"><span class="fl">'+flagTxt(p.c)+"</span> "+esc(p.n)+'</span><span class="ov"></span></button>'}).join("")+'<span class="vsdot" aria-hidden="true">VS</span></div>';
+  h+='<div class="pcreds">'+pilCred(rd.a)+pilCred(rd.b)+"</div>";
+  $("view").innerHTML=h+pilFoot();bindEnd($("view"),"pil");bindHead("pil");
+  $("view").querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pilPick(+b.dataset.k)}})}
+function pilReview(){var nf=new Intl.NumberFormat(lang==="es"?"es-CL":"en-US");
+  return '<ol class="clues" style="margin-top:12px">'+PL.rounds.slice(0,PL.res.length).map(function(rd,i){var a=rd.a[rd.k],b=rd.b[rd.k];
+    return '<li class="clue"><span class="ci" aria-hidden="true">'+(PL.res[i]?"🟩":"🟥")+"</span><span><b>"+esc(t("pilSt")[rd.k])+":</b> "+esc(rd.a.n)+" "+nf.format(a)+" · "+esc(rd.b.n)+" "+nf.format(b)+"</span></li>"}).join("")+"</ol>"}
+function pilTick(){var n=performance.now();PL.left-=n-PL.last;PL.last=n;
+  if(PL.left<=0){PL.left=0;pilEnd();return}
+  var s=$("psec"),bar=$("pbar"),tm=$("ptimer");if(s)s.textContent=Math.ceil(PL.left/1000)+" s";if(bar)bar.style.width=(100*Math.min(1,PL.left/(PIL_SECS*1000)))+"%";
+  if(tm)tm.classList.toggle("low",PL.left<10000)}
+function pilPick(k){if(PL.lock||PL.over||!PL.running)return;PL.lock=true;var rd=PL.rounds[PL.i],cv=[rd.a[rd.k],rd.b[rd.k]],win=cv[0]>cv[1]?0:1,ok=k===win;
+  var nf=new Intl.NumberFormat(lang==="es"?"es-CL":"en-US");
+  document.querySelectorAll(".pvs .opt").forEach(function(b,i){b.querySelector(".ov").textContent=nf.format(cv[i])+" "+t("pilSt")[rd.k];b.classList.add(i===win?"right":"wrong");b.disabled=true});
+  var fx=document.createElement("div");fx.className="plus";
+  if(ok){PL.res.push(1);PL.combo++;buzz(15);fx.textContent="+1";fx.style.color="var(--ok)";
+    if(PL.combo%3===0&&PL.bonus<1){PL.bonus++;PL.left+=3000;fx.textContent="+1 · +3 s";fx.style.color="var(--hot)"}}
+  else{PL.res.push(0);PL.combo=0;PL.left-=5000;buzz([40,30,40]);fx.textContent="−5 s";fx.style.color="var(--bad)"}
+  document.body.appendChild(fx);setTimeout(function(){fx.remove()},700);
+  setTimeout(function(){if(screen!=="pil"||PL.over)return;PL.lock=false;if(PL.left<=0||PL.res.length>=PIL_N){pilEnd();return}PL.i++;pilRender()},ok?650:1100)}
+function pilEnd(){if(PL.over)return;clearInterval(PL.iv);PL.over=true;PL.running=false;PL.lock=false;buzz([30,30,60]);
+  if(!PL.free){store("tk_pil_"+dayStr,{done:true,score:PL.res.filter(Boolean).length,grid:pilGrid(),left:Math.max(0,Math.round(PL.left/1000))});gc("evento/fin-pilotos",1)}
+  window.scrollTo(0,0);pilRender()}
+document.addEventListener("visibilitychange",function(){if(PL&&PL.running&&!PL.over)PL.last=performance.now()});
 
 /* ================= RIVALES MARCADOS 🤖 =================
    Bots (bots.js): juegan el reto del día simulado en el teléfono con la semilla del día. No escriben en Firebase,
@@ -619,8 +710,8 @@ function mergeStats(loc,rs){rs=rs||{};var st={days:Math.max(num(loc.days,1e5)||0
 function applyCloud(r){store("rk3_stats",mergeStats(stats(),r.st));var dias=r.dias&&typeof r.dias==="object"?r.dias:{};
   Object.keys(dias).forEach(function(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>today())return;var c=cleanDay(dias[d]);if(!c)return;store("rk3_"+d,mergeDay(store("rk3_"+d),c))});
   day=store(DK)||{}}
-function wipeLocal(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(rk3_|tk_ruta_)/.test(k))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
-  day={};if(screen!=="duel"||!(U&&U.running))rerender()}
+function wipeLocal(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(rk3_|tk_ruta_|tk_pil_)/.test(k))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  day={};if((screen!=="duel"||!(U&&U.running))&&(screen!=="pil"||!(PL&&PL.running)))rerender()}
 function onLogin(o){var uid=USER.uid,ref=o.F.doc(o.db,"u",uid);
   o.F.getDoc(ref).then(function(snap){if(!USER||USER.uid!==uid)return;var r=snap.exists()?snap.data():null,nuevo=!r;
     PROF={c:r&&cOk(r.c)?r.c:"",n:(r&&nameOk(cleanName(r.n)))?cleanName(r.n):defName(USER),dl:r&&Array.isArray(r.dl)?r.dl.filter(function(x){return typeof x==="number"}):[],lg:r&&Array.isArray(r.lg)?r.lg.filter(lgId).slice(0,10):[]};
@@ -805,10 +896,10 @@ $("b-theme").onclick=function(){var d=!isDark();document.documentElement.setAttr
 $("b-lang").onclick=function(){lang=lang==="es"?"en":"es";store("br_lang",lang);chrome();rerender()};
 $("b-user").onclick=function(){openSheet()};
 $("logo").onclick=function(){go("home")};$("logo").onkeydown=function(e){if(e.key==="Enter")go("home")};
-chrome();gc(location.pathname+(qs.get("modo")==="ruta"?"?modo=ruta":""));if(LGJOIN)go("lg",{id:LGJOIN});else if(qs.get("modo")==="ruta")go("ruta",{d:+(qs.get("dia")||0)});else go("home");
+chrome();gc(location.pathname+(qs.get("modo")==="ruta"?"?modo=ruta":qs.get("modo")==="pilotos"?"?modo=pilotos":""));if(LGJOIN)go("lg",{id:LGJOIN});else if(qs.get("modo")==="ruta")go("ruta",{d:+(qs.get("dia")||0)});else if(qs.get("modo")==="pilotos"&&pilOk())go("pil");else go("home");
 if(store("tk_auth"))fb().catch(function(){});
 /* si hay una versión publicada más nueva, recarga en la portada (los teléfonos guardan copias viejas) */
-var BUILD="202612142315";function verCheck(){if(BUILD==="dev"||screen!=="home"||document.hidden||PEND||!$("sheet").hidden)return;
+var BUILD="202612150024";function verCheck(){if(BUILD==="dev"||screen!=="home"||document.hidden||PEND||!$("sheet").hidden)return;
   fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();
     if(/^[0-9]{12}$/.test(v)&&v>BUILD){var k;try{k=sessionStorage.getItem("tk_rl")}catch(e){}if(k===v)return;try{sessionStorage.setItem("tk_rl",v);if(sessionStorage.getItem("tk_rl")!==v)return}catch(e){return}location.reload()}},function(){})}
 setTimeout(verCheck,1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)verCheck()});window.addEventListener("pageshow",function(e){if(e.persisted)verCheck()});

@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://terranko.goatcounter.com; connect-src 'self' https://content-firebaseappcheck.googleapis.com https://www.google.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://www.google.com https://terranko-juego.firebaseapp.com https://apis.google.com https://accounts.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Terranko</title>
-<script src="tema.js?v=202612142315"></script>
+<script src="tema.js?v=202612150024"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,17 +35,17 @@
   --bg:#f6f4ef;--card:#ffffff;--fg:#1d1b18;--muted:#6b665d;--line:#e2ddd3;
   --accent:#2f5bd3;--accent-fg:#ffffff;--slot:#efebe3;
   --ok:#2e9a5b;--near:#d9a521;--miss:#c9c3b6;--bad:#d2493a;--hot:#e0612a;
-  --c1:#2f5bd3;--c2:#d9531e;--c3:#0e8f7e;--c4:#8740c4;--on:#ffffff;
+  --c1:#2f5bd3;--c2:#d9531e;--c3:#0e8f7e;--c4:#8740c4;--c5:#3d5a80;--on:#ffffff;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#151412;--card:#1f1d1a;--fg:#f1ede6;--muted:#a39d92;--line:#34312c;
   --accent:#7d9cff;--accent-fg:#0d1020;--slot:#2a2723;
-  --ok:#3fb873;--near:#e5b93a;--miss:#4a463f;--bad:#ef6a5a;--hot:#f2844a;--c1:#4f78e8;--c2:#e2632c;--c3:#16a08d;--c4:#a46be0;--on:#ffffff;color-scheme:dark}}
+  --ok:#3fb873;--near:#e5b93a;--miss:#4a463f;--bad:#ef6a5a;--hot:#f2844a;--c1:#4f78e8;--c2:#e2632c;--c3:#16a08d;--c4:#a46be0;--c5:#5578aa;--on:#ffffff;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#151412;--card:#1f1d1a;--fg:#f1ede6;--muted:#a39d92;--line:#34312c;
   --accent:#7d9cff;--accent-fg:#0d1020;--slot:#2a2723;
-  --ok:#3fb873;--near:#e5b93a;--miss:#4a463f;--bad:#ef6a5a;--hot:#f2844a;--c1:#4f78e8;--c2:#e2632c;--c3:#16a08d;--c4:#a46be0;--on:#ffffff;color-scheme:dark}
+  --ok:#3fb873;--near:#e5b93a;--miss:#4a463f;--bad:#ef6a5a;--hot:#f2844a;--c1:#4f78e8;--c2:#e2632c;--c3:#16a08d;--c4:#a46be0;--c5:#5578aa;--on:#ffffff;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -276,6 +276,14 @@ footer a{color:var(--muted)}
 .preveal{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:12px;margin-bottom:10px;text-align:center}
 .preveal b{font:700 20px "Space Grotesk",system-ui,sans-serif}
 #phint{width:100%;margin-bottom:10px}
+/* Duelo de pilotos (modo aparte): color propio de Terranko, sin colores ni tipografía de la categoría */
+.g-pil{--gc:var(--c5)}#pgo{background:var(--c5)}.g-pil .timer i{background:var(--c5)}.g-pil .timer.low i{background:var(--bad)}.g-pil .clue:not(.locked){border-left-color:var(--c5)}
+.pvs .opt{min-height:0;padding:10px 6px 8px;justify-content:flex-start}
+.pph{display:block;width:100%;max-width:132px;aspect-ratio:1/1;height:auto;border-radius:12px;object-fit:cover;background:var(--slot)}
+.pav{display:grid;place-items:center;align-content:center;gap:2px}.pav .fl{font-size:34px}.pav b{font:700 28px "Space Grotesk",system-ui,sans-serif;color:var(--muted)}
+.pvs .opt .on{font-size:15px;overflow-wrap:anywhere}.pvs .vsdot{top:38%}
+.pcreds{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcreds .pcred{margin:4px 2px 0;font-size:10.5px;line-height:1.35}
+.pilfoot{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.pilfoot p{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -288,12 +296,13 @@ footer a{color:var(--muted)}
   <footer id="foot"></footer>
   <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sheet-in" id="sheet-in"></div></div>
 </div>
-<script src="data.js?v=202612142315"></script>
-<script src="siluetas.js?v=202612142315"></script>
-<script src="ciudades.js?v=202612142315"></script>
-<script src="ruta.js?v=202612142315"></script>
-<script src="bots.js?v=202612142315"></script>
-<script src="rivales.js?v=202612142315"></script>
-<script src="app.js?v=202612142315"></script>
+<script src="data.js?v=202612150024"></script>
+<script src="siluetas.js?v=202612150024"></script>
+<script src="ciudades.js?v=202612150024"></script>
+<script src="ruta.js?v=202612150024"></script>
+<script src="bots.js?v=202612150024"></script>
+<script src="rivales.js?v=202612150024"></script>
+<script src="pilotos.js?v=202612150024"></script>
+<script src="app.js?v=202612150024"></script>
 </body>
 </html>
