@@ -922,7 +922,7 @@ $("logo").onclick=function(){go("home")};$("logo").onkeydown=function(e){if(e.ke
 runClean();chrome();gc(location.pathname+(qs.get("modo")==="ruta"?"?modo=ruta":qs.get("modo")==="pilotos"?"?modo=pilotos":""));if(LGJOIN)go("lg",{id:LGJOIN});else if(qs.get("modo")==="ruta")go("ruta",{d:+(qs.get("dia")||0)});else if(qs.get("modo")==="pilotos"&&pilOk())go("pil");else go("home");
 if(store("tk_auth"))fb().catch(function(){});
 /* si hay una versión publicada más nueva, recarga en la portada (los teléfonos guardan copias viejas) */
-var BUILD="202612150034";function verCheck(){if(BUILD==="dev"||screen!=="home"||document.hidden||PEND||!$("sheet").hidden)return;
+var BUILD="202612152116";function verCheck(){if(BUILD==="dev"||screen!=="home"||document.hidden||PEND||!$("sheet").hidden)return;
   fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();
     if(/^[0-9]{12}$/.test(v)&&v>BUILD){var k;try{k=sessionStorage.getItem("tk_rl")}catch(e){}if(k===v)return;try{sessionStorage.setItem("tk_rl",v);if(sessionStorage.getItem("tk_rl")!==v)return}catch(e){return}location.reload()}},function(){})}
 setTimeout(verCheck,1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)verCheck()});window.addEventListener("pageshow",function(e){if(e.persisted)verCheck()});
